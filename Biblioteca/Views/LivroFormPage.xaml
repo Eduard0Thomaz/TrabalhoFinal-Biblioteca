@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.Views.LivroFormPage"
+             Title="{Binding TituloTela}">
+    <ScrollView>
+        <Grid Padding="16" RowSpacing="12" ColumnSpacing="10"
+              ColumnDefinitions="Auto,*"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+            <Label Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding TituloTela}" FontSize="24" />
+
+            <Label Grid.Row="1" Grid.Column="0" Text="Título:" VerticalOptions="Center" />
+            <Entry Grid.Row="1" Grid.Column="1" Text="{Binding Titulo}" Placeholder="Título do livro" MaxLength="100" />
+
+            <Label Grid.Row="2" Grid.Column="0" Text="Autor:" VerticalOptions="Center" />
+            <Picker Grid.Row="2" Grid.Column="1" Title="Selecione o autor"
+                    ItemsSource="{Binding Autores}" ItemDisplayBinding="{Binding Nome}"
+                    SelectedItem="{Binding AutorSelecionado}" />
+
+            <Label Grid.Row="3" Grid.Column="0" Text="Páginas:" VerticalOptions="Center" />
+            <Entry Grid.Row="3" Grid.Column="1" Text="{Binding Paginas}" Keyboard="Numeric" Placeholder="Ex: 320" />
+
+            <Label Grid.Row="4" Grid.Column="0" Text="Preço:" VerticalOptions="Center" />
+            <Entry Grid.Row="4" Grid.Column="1" Text="{Binding Preco}" Keyboard="Numeric" Placeholder="Ex: 49.90" />
+
+            <!-- RadioButton: escolha exclusiva do gênero -->
+            <Label Grid.Row="5" Grid.Column="0" Text="Gênero:" VerticalOptions="Center" />
+            <VerticalStackLayout Grid.Row="5" Grid.Column="1"
+                                 RadioButtonGroup.GroupName="genero"
+                                 RadioButtonGroup.SelectedValue="{Binding Genero}">
+                <RadioButton Content="Ficção" Value="Ficção" />
+                <RadioButton Content="Técnico" Value="Técnico" />
+                <RadioButton Content="Outro" Value="Outro" />
+            </VerticalStackLayout>
+
+            <!-- CheckBox: valor verdadeiro/falso -->
+            <Label Grid.Row="6" Grid.Column="0" Text="Já li?" VerticalOptions="Center" />
+            <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding Lido}" HorizontalOptions="Start" />
+
+            <Button Grid.Row="7" Grid.ColumnSpan="2" Text="Salvar" Command="{Binding SalvarCommand}" />
+            <Button Grid.Row="8" Grid.ColumnSpan="2" Text="Excluir" Command="{Binding ExcluirCommand}"
+                    IsVisible="{Binding Editando}" BackgroundColor="Firebrick" TextColor="White" />
+            <Button Grid.Row="9" Grid.ColumnSpan="2" Text="Cancelar" Clicked="OnCancelar" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

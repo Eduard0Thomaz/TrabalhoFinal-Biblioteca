@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.Views.HomePage"
+             Title="Início">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <!-- ImageView -->
+            <Image Source="bibliofoto.png" HeightRequest="140" />
+            <Label Text="Minha Biblioteca" FontSize="28" HorizontalOptions="Center" />
+
+            <!-- Grid com o resumo -->
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                <Label Grid.Row="0" Grid.Column="0" Text="Autores cadastrados:" />
+                <Label Grid.Row="0" Grid.Column="1" Text="{Binding TotalAutores}" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="0" Text="Livros cadastrados:" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding TotalLivros}" FontAttributes="Bold" />
+                <Label Grid.Row="2" Grid.Column="0" Text="Empréstimos em aberto:" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding EmprestimosAbertos}" FontAttributes="Bold" />
+            </Grid>
+
+            <Button Text="Autores" Clicked="OnAutores" />
+            <Button Text="Livros" Clicked="OnLivros" />
+            <Button Text="Empréstimos" Clicked="OnEmprestimos" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

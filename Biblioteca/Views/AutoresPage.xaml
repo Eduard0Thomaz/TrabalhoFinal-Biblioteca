@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca.Views.AutoresPage"
+             Title="Autores">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="8">
+        <SearchBar Grid.Row="0" Placeholder="Pesquisar autor ou país..." Text="{Binding Busca}" />
+        <Button Grid.Row="1" Text="Novo autor" Clicked="OnNovo" />
+        <CollectionView Grid.Row="2" x:Name="lista" ItemsSource="{Binding Lista}"
+                        SelectionMode="Single" SelectionChanged="OnSelecionou">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="8">
+                        <Label Text="{Binding Nome}" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="{Binding Pais}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
